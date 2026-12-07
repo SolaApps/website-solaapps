@@ -82,11 +82,11 @@ collections:
               - { label: "Título da seção", name: titulo, widget: string }
               - { label: "Subtítulo", name: subtitulo, widget: text }
               - { label: "Texto do botão de envio", name: botao, widget: string }
-              - label: "E-mail que recebe as mensagens"
-                name: email
+              - label: "Chave do formulário (Web3Forms)"
+                name: chave
                 widget: string
-                default: comercial@solaapps.com
-                hint: "As mensagens do formulário chegam neste endereço. Ao trocar, a primeira mensagem enviada pelo site pede uma confirmação por e-mail no novo endereço (FormSubmit). Também aceita o código que o FormSubmit envia depois da confirmação, para não deixar o e-mail visível no código do site."
+                required: false
+                hint: "Chave de acesso do Web3Forms. As mensagens do formulário vão para o e-mail usado para criar a chave (comercial@solaapps.com). Para mudar o destino, crie uma chave nova em web3forms.com com o novo e-mail e cole aqui."
           - label: Rodapé
             name: rodape
             widget: object

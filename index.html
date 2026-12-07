@@ -429,13 +429,13 @@
         <p class="lead"><!--cms:contato.subtitulo-->Respondemos com uma proposta de solução e de por onde começar.<!--/cms:contato.subtitulo--></p>
       </div>
       <form id="form" novalidate>
-        <span id="form-destino" hidden><!--cms:contato.email-->comercial@solaapps.com<!--/cms:contato.email--></span>
+        <span id="form-chave" hidden><!--cms:contato.chave--><!--/cms:contato.chave--></span>
         <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
         <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
         <label>O que você precisa<textarea name="mensagem" required></textarea></label>
         <!-- Armadilha para robôs: fica escondida, pessoas não preenchem. -->
         <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-          <label>Não preencha este campo<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+          <label>Não preencha este campo<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label>
         </div>
         <div class="form-foot">
           <button class="btn btn-light" type="submit"><!--cms:contato.botao-->Enviar mensagem<!--/cms:contato.botao--></button>
@@ -587,12 +587,12 @@
   }
 
   /* ---------------------------------------------------- contato */
-  // As mensagens vão por e-mail pelo FormSubmit (formsubmit.co), sem servidor próprio.
-  // O destino é editável no painel (/admin > Contato > E-mail que recebe as mensagens).
+  // As mensagens vão por e-mail pelo Web3Forms (web3forms.com), sem servidor próprio.
+  // A chave de acesso fica no painel (/admin > Contato) e define o e-mail que recebe as mensagens.
   var form = document.getElementById('form');
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
-  var destino = (document.getElementById('form-destino').textContent || '').trim() || 'comercial@solaapps.com';
+  var chave = (document.getElementById('form-chave').textContent || '').trim();
   var abertoEm = Date.now();
   var enviando = false;
   form.addEventListener('submit', function (e) {
@@ -610,7 +610,7 @@
       return;
     }
     // Robôs preenchem o campo escondido ou enviam em menos de 3 segundos: fingimos sucesso e não enviamos.
-    if (form._honey.value || Date.now() - abertoEm < 3000) {
+    if (form.botcheck.value || Date.now() - abertoEm < 3000) {
       status.textContent = 'Mensagem enviada. Obrigado!';
       form.reset();
       return;
@@ -619,17 +619,17 @@
     button.disabled = true;
     status.textContent = 'Enviando...';
     var nome = form.nome.value.trim();
-    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(destino), {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
+        access_key: chave,
+        subject: 'Novo contato pelo site: ' + nome,
+        from_name: 'Site Sola Apps',
         nome: nome,
         email: form.email.value.trim(),
         mensagem: form.mensagem.value.trim(),
-        _subject: 'Novo contato pelo site: ' + nome,
-        _replyto: form.email.value.trim(),
-        _template: 'table',
-        _honey: ''
+        botcheck: ''
       })
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
