@@ -65,7 +65,8 @@
   "contato": {
     "titulo": "Conte o que o seu negócio precisa",
     "subtitulo": "Respondemos com uma proposta de solução e de por onde começar.",
-    "botao": "Enviar mensagem"
+    "botao": "Enviar mensagem",
+    "email": "comercial@solaapps.com"
   },
   "rodape": {
     "texto": "© 2026 Sola Apps."

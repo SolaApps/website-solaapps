@@ -82,6 +82,11 @@ collections:
               - { label: "Título da seção", name: titulo, widget: string }
               - { label: "Subtítulo", name: subtitulo, widget: text }
               - { label: "Texto do botão de envio", name: botao, widget: string }
+              - label: "E-mail que recebe as mensagens"
+                name: email
+                widget: string
+                default: comercial@solaapps.com
+                hint: "As mensagens do formulário chegam neste endereço. Ao trocar, a primeira mensagem enviada pelo site pede uma confirmação por e-mail no novo endereço (FormSubmit). Também aceita o código que o FormSubmit envia depois da confirmação, para não deixar o e-mail visível no código do site."
           - label: Rodapé
             name: rodape
             widget: object

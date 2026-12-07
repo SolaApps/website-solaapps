@@ -33,6 +33,7 @@ const blocks = {
   'contato.titulo': esc(data.contato?.titulo),
   'contato.subtitulo': esc(data.contato?.subtitulo),
   'contato.botao': esc(data.contato?.botao),
+  'contato.email': esc(data.contato?.email || 'comercial@solaapps.com'),
   'rodape.texto': esc(data.rodape?.texto),
 };
 
