@@ -343,28 +343,28 @@
     <nav class="site-nav slot" data-slot="menu" aria-label="Principal">
       <div class="slot-in">
         <ul>
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#processo">Como trabalhamos</a></li>
+          <li><a href="#servicos"><!--cms:menu.servicos-->Serviços<!--/cms:menu.servicos--></a></li>
+          <li><a href="#processo"><!--cms:menu.processo-->Como trabalhamos<!--/cms:menu.processo--></a></li>
         </ul>
       </div>
     </nav>
     <div class="slot header-slot" data-slot="contato">
-      <div class="slot-in"><a class="btn header-cta" href="#contato">Contato</a></div>
+      <div class="slot-in"><a class="btn header-cta" href="#contato"><!--cms:menu.contato-->Contato<!--/cms:menu.contato--></a></div>
     </div>
   </header>
 
   <main id="conteudo">
     <section class="hero wrap" aria-labelledby="titulo">
       <div class="slot" data-slot="título">
-        <h1 class="display slot-in" id="titulo">Sistemas sob medida para o seu negócio<span class="dot" id="dot" aria-hidden="true"></span></h1>
+        <h1 class="display slot-in" id="titulo"><!--cms:inicio.titulo-->Sistemas sob medida para o seu negócio<!--/cms:inicio.titulo--><span class="dot" id="dot" aria-hidden="true"></span></h1>
       </div>
       <div class="slot" data-slot="texto">
-        <p class="lead slot-in">A Sola Apps é uma consultoria de tecnologia. Entendemos o seu problema, desenhamos a solução e desenvolvemos o sistema, do site ao aplicativo.</p>
+        <p class="lead slot-in"><!--cms:inicio.texto-->A Sola Apps é uma consultoria de tecnologia. Entendemos o seu problema, desenhamos a solução e desenvolvemos o sistema, do site ao aplicativo.<!--/cms:inicio.texto--></p>
       </div>
       <div class="slot" data-slot="botões">
         <div class="actions slot-in">
-          <a class="btn btn-purple" href="#contato">Falar sobre um projeto</a>
-          <a class="textlink" href="#servicos">Ver o que desenvolvemos</a>
+          <a class="btn btn-purple" href="#contato"><!--cms:inicio.botao-->Falar sobre um projeto<!--/cms:inicio.botao--></a>
+          <a class="textlink" href="#servicos"><!--cms:inicio.link-->Ver o que desenvolvemos<!--/cms:inicio.link--></a>
         </div>
       </div>
       <p class="buildlog">
@@ -378,16 +378,16 @@
 <section class="section" id="servicos" data-reveal="grid" aria-labelledby="servicos-titulo">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="display" id="servicos-titulo">O que desenvolvemos</h2>
-      <p class="lead" style="color:var(--ink-soft)">Sistemas de todo tipo, do primeiro rascunho ao dia a dia da operação.</p>
+      <h2 class="display" id="servicos-titulo"><!--cms:servicos.titulo-->O que desenvolvemos<!--/cms:servicos.titulo--></h2>
+      <p class="lead" style="color:var(--ink-soft)"><!--cms:servicos.subtitulo-->Sistemas de todo tipo, do primeiro rascunho ao dia a dia da operação.<!--/cms:servicos.subtitulo--></p>
     </div>
-    <ul class="tiles">
+    <ul class="tiles"><!--cms:servicos.itens-->
       <li class="tile" style="--i:0"><h3>Sistemas web</h3><p>Sistemas de gestão, portais e plataformas que rodam no navegador.</p></li>
       <li class="tile" style="--i:1"><h3>Aplicativos</h3><p>Aplicativos para celular, para a sua equipe ou para os seus clientes.</p></li>
       <li class="tile" style="--i:2"><h3>Automações e integrações</h3><p>Ligamos as ferramentas que você já usa e tiramos tarefas repetidas da equipe.</p></li>
       <li class="tile" style="--i:3"><h3>Inteligência artificial</h3><p>Assistentes, leitura de documentos e outras aplicações de IA onde ela resolve de fato.</p></li>
       <li class="tile" style="--i:4"><h3>Painéis e relatórios</h3><p>Os números do negócio reunidos em um só lugar e sempre atualizados.</p></li>
-      <li class="tile" style="--i:5"><h3>Consultoria e diagnóstico</h3><p>Avaliamos os processos e sistemas atuais e indicamos por onde começar.</p></li>
+      <li class="tile" style="--i:5"><h3>Consultoria e diagnóstico</h3><p>Avaliamos os processos e sistemas atuais e indicamos por onde começar.</p></li><!--/cms:servicos.itens-->
     </ul>
   </div>
 </section>
@@ -396,10 +396,10 @@
   <div class="field field-black section">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="display" id="processo-titulo">Como trabalhamos</h2>
-        <p class="lead">Quatro etapas, e você acompanha cada uma delas.</p>
+        <h2 class="display" id="processo-titulo"><!--cms:processo.titulo-->Como trabalhamos<!--/cms:processo.titulo--></h2>
+        <p class="lead"><!--cms:processo.subtitulo-->Quatro etapas, e você acompanha cada uma delas.<!--/cms:processo.subtitulo--></p>
       </div>
-      <ol class="rows">
+      <ol class="rows"><!--cms:processo.etapas-->
         <li>
           <h3>1. Diagnóstico</h3>
           <p>Conversamos com quem usa e com quem decide, para entender o problema antes de propor qualquer tecnologia.</p>
@@ -415,7 +415,7 @@
         <li>
           <h3>4. Publicação e suporte</h3>
           <p>Colocamos o sistema no ar, treinamos a equipe e seguimos acompanhando o uso.</p>
-        </li>
+        </li><!--/cms:processo.etapas-->
       </ol>
     </div>
   </div>
@@ -425,15 +425,15 @@
   <div class="field field-purple section">
     <div class="wrap contact">
       <div>
-        <h2 class="display" id="contato-titulo">Conte o que o seu negócio precisa</h2>
-        <p class="lead">Respondemos com uma proposta de solução e de por onde começar.</p>
+        <h2 class="display" id="contato-titulo"><!--cms:contato.titulo-->Conte o que o seu negócio precisa<!--/cms:contato.titulo--></h2>
+        <p class="lead"><!--cms:contato.subtitulo-->Respondemos com uma proposta de solução e de por onde começar.<!--/cms:contato.subtitulo--></p>
       </div>
       <form id="form" novalidate>
         <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
         <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
         <label>O que você precisa<textarea name="mensagem" required></textarea></label>
         <div class="form-foot">
-          <button class="btn btn-light" type="submit">Enviar mensagem</button>
+          <button class="btn btn-light" type="submit"><!--cms:contato.botao-->Enviar mensagem<!--/cms:contato.botao--></button>
           <p class="form-status" id="form-status" role="status"></p>
         </div>
       </form>
@@ -449,12 +449,12 @@
         <rect class="mark" x="0" y="1386.1" width="254.9" height="254.9"/>
       </svg>
       <nav class="footer-nav" aria-label="Rodapé">
-        <a href="#servicos">Serviços</a>
-        <a href="#processo">Como trabalhamos</a>
-        <a href="#contato">Contato</a>
+        <a href="#servicos"><!--cms:menu.servicos-->Serviços<!--/cms:menu.servicos--></a>
+        <a href="#processo"><!--cms:menu.processo-->Como trabalhamos<!--/cms:menu.processo--></a>
+        <a href="#contato"><!--cms:menu.contato-->Contato<!--/cms:menu.contato--></a>
       </nav>
     </div>
-    <p class="legal">© 2026 Sola Apps. Protótipo para revisão interna: textos provisórios.</p>
+    <p class="legal"><!--cms:rodape.texto-->© 2026 Sola Apps. Protótipo para revisão interna: textos provisórios.<!--/cms:rodape.texto--></p>
   </div>
 </footer>
 

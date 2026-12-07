@@ -1,0 +1,44 @@
+name: Aplicar textos no site
+
+# Quando o painel (/admin) grava content/site.json, copia os textos para o index.html.
+on:
+  push:
+    branches: [main]
+    paths:
+      - content/site.json
+      - scripts/render-content.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: render-content
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Aplicar content/site.json no index.html
+        run: node scripts/render-content.mjs
+      - name: Gravar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "O index.html já estava em dia."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Aplica os textos do painel no index.html"
+          git push
+          # Commits feitos pela ação não disparam o GitHub Pages sozinhos: pede a publicação.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Não foi possível pedir a publicação; ela acontece no próximo commit."

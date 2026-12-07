@@ -1,0 +1,96 @@
+# Painel de conteúdo do site (Sveltia CMS).
+# Cada "Publicar" grava content/site.json na branch main. Depois disso, a ação
+# "Aplicar textos no site" (.github/workflows/render-content.yml) copia os textos
+# para o index.html e o GitHub Pages publica em 1 a 2 minutos.
+backend:
+  name: github
+  repo: SolaApps/website-solaapps
+  branch: main
+  commit_messages:
+    update: "Painel: atualiza os textos do site"
+
+site_url: https://solaapps.com
+display_url: https://solaapps.com
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+editor:
+  preview: false
+
+collections:
+  - name: pagina
+    label: Página inicial
+    description: Textos do site solaapps.com. Depois de publicar, o site atualiza em 1 a 2 minutos.
+    editor:
+      preview: false
+    files:
+      - name: textos
+        label: Textos do site
+        file: content/site.json
+        format: json
+        fields:
+          - label: Menu
+            name: menu
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Link para Serviços", name: servicos, widget: string }
+              - { label: "Link para Como trabalhamos", name: processo, widget: string }
+              - { label: "Link e botão de Contato", name: contato, widget: string }
+          - label: Abertura (topo da página)
+            name: inicio
+            widget: object
+            fields:
+              - { label: "Título principal", name: titulo, widget: string }
+              - { label: "Texto de apresentação", name: texto, widget: text }
+              - { label: "Botão roxo", name: botao, widget: string }
+              - { label: "Link ao lado do botão", name: link, widget: string }
+          - label: Serviços (O que desenvolvemos)
+            name: servicos
+            widget: object
+            fields:
+              - { label: "Título da seção", name: titulo, widget: string }
+              - { label: "Subtítulo", name: subtitulo, widget: text }
+              - label: Serviços
+                label_singular: Serviço
+                name: itens
+                widget: list
+                summary: "{{fields.titulo}}"
+                hint: Arraste para mudar a ordem. Os quadros aparecem nesta ordem no site.
+                fields:
+                  - { label: "Nome do serviço", name: titulo, widget: string }
+                  - { label: "Descrição", name: texto, widget: text }
+          - label: Como trabalhamos
+            name: processo
+            widget: object
+            fields:
+              - { label: "Título da seção", name: titulo, widget: string }
+              - { label: "Subtítulo", name: subtitulo, widget: text }
+              - label: Etapas
+                label_singular: Etapa
+                name: etapas
+                widget: list
+                summary: "{{fields.titulo}}"
+                hint: A numeração (1., 2., 3. ...) é colocada automaticamente.
+                fields:
+                  - { label: "Nome da etapa", name: titulo, widget: string }
+                  - { label: "Descrição", name: texto, widget: text }
+          - label: Contato
+            name: contato
+            widget: object
+            fields:
+              - { label: "Título da seção", name: titulo, widget: string }
+              - { label: "Subtítulo", name: subtitulo, widget: text }
+              - { label: "Texto do botão de envio", name: botao, widget: string }
+          - label: Rodapé
+            name: rodape
+            widget: object
+            fields:
+              - { label: "Texto do rodapé", name: texto, widget: string }
+          - label: Google e aba do navegador
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Título da aba / do Google", name: titulo, widget: string }
+              - { label: "Descrição no Google", name: descricao, widget: text }

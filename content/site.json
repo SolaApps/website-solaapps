@@ -1,0 +1,47 @@
+{
+  "seo": {
+    "titulo": "Sola Apps: protótipo do site",
+    "descricao": "A Sola Apps é uma consultoria de tecnologia que desenvolve sistemas sob medida para negócios."
+  },
+  "menu": {
+    "servicos": "Serviços",
+    "processo": "Como trabalhamos",
+    "contato": "Contato"
+  },
+  "inicio": {
+    "titulo": "Sistemas sob medida para o seu negócio",
+    "texto": "A Sola Apps é uma consultoria de tecnologia. Entendemos o seu problema, desenhamos a solução e desenvolvemos o sistema, do site ao aplicativo.",
+    "botao": "Falar sobre um projeto",
+    "link": "Ver o que desenvolvemos"
+  },
+  "servicos": {
+    "titulo": "O que desenvolvemos",
+    "subtitulo": "Sistemas de todo tipo, do primeiro rascunho ao dia a dia da operação.",
+    "itens": [
+      { "titulo": "Sistemas web", "texto": "Sistemas de gestão, portais e plataformas que rodam no navegador." },
+      { "titulo": "Aplicativos", "texto": "Aplicativos para celular, para a sua equipe ou para os seus clientes." },
+      { "titulo": "Automações e integrações", "texto": "Ligamos as ferramentas que você já usa e tiramos tarefas repetidas da equipe." },
+      { "titulo": "Inteligência artificial", "texto": "Assistentes, leitura de documentos e outras aplicações de IA onde ela resolve de fato." },
+      { "titulo": "Painéis e relatórios", "texto": "Os números do negócio reunidos em um só lugar e sempre atualizados." },
+      { "titulo": "Consultoria e diagnóstico", "texto": "Avaliamos os processos e sistemas atuais e indicamos por onde começar." }
+    ]
+  },
+  "processo": {
+    "titulo": "Como trabalhamos",
+    "subtitulo": "Quatro etapas, e você acompanha cada uma delas.",
+    "etapas": [
+      { "titulo": "Diagnóstico", "texto": "Conversamos com quem usa e com quem decide, para entender o problema antes de propor qualquer tecnologia." },
+      { "titulo": "Proposta e protótipo", "texto": "Você recebe escopo, prazo e custo, e um protótipo navegável para validar a ideia antes do desenvolvimento." },
+      { "titulo": "Desenvolvimento", "texto": "Entregas curtas e frequentes: você vê o sistema funcionando a cada etapa, não só no final." },
+      { "titulo": "Publicação e suporte", "texto": "Colocamos o sistema no ar, treinamos a equipe e seguimos acompanhando o uso." }
+    ]
+  },
+  "contato": {
+    "titulo": "Conte o que o seu negócio precisa",
+    "subtitulo": "Respondemos com uma proposta de solução e de por onde começar.",
+    "botao": "Enviar mensagem"
+  },
+  "rodape": {
+    "texto": "© 2026 Sola Apps. Protótipo para revisão interna: textos provisórios."
+  }
+}
